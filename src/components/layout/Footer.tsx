@@ -3,6 +3,7 @@ import { MapPin, Phone, Building2 } from 'lucide-react';
 
 import { ContentLink } from '@/components/ui/ContentLink';
 import { Logo } from '@/components/ui/Logo';
+import { SocialIcon } from '@/components/ui/SocialIcon';
 import { getContent } from '@/content';
 
 /**
@@ -18,8 +19,13 @@ export async function Footer() {
   const columns = [
     { id: 'footer-quick-links', ...footer.quickLinks },
     { id: 'footer-support', ...footer.support },
-    { id: 'footer-connect', ...footer.connect },
   ];
+  const { linkedin, facebook, ...contactLinks } = footer.connect.links;
+  const socialLinks = [
+    { icon: 'linkedin', link: linkedin },
+    { icon: 'facebook', link: facebook },
+  ] as const;
+  const linkClass = 'touch-target text-white/55 transition-colors hover:text-white';
 
   return (
     <footer data-menu-inert className="bg-navy-dark pt-20 pb-10 on-dark">
@@ -66,16 +72,37 @@ export async function Footer() {
                 <ul className="mt-5 grid gap-3 text-body-sm pointer-coarse:gap-6">
                   {Object.values(column.links).map((link) => (
                     <li key={link.label}>
-                      <ContentLink
-                        link={link}
-                        newTabLabel={t('newTab')}
-                        className="touch-target text-white/55 transition-colors hover:text-white"
-                      />
+                      <ContentLink link={link} newTabLabel={t('newTab')} className={linkClass} />
                     </li>
                   ))}
                 </ul>
               </nav>
             ))}
+
+            <nav aria-labelledby="footer-connect">
+              <h2 id="footer-connect" className="text-button text-white">
+                {footer.connect.heading}
+              </h2>
+              <ul className="mt-5 grid gap-3 text-body-sm pointer-coarse:gap-6">
+                <li>
+                  <ul className="flex items-center gap-4">
+                    {socialLinks.map(({ icon, link }) => (
+                      <li key={icon}>
+                        <ContentLink link={link} newTabLabel={t('newTab')} className={linkClass}>
+                          <SocialIcon name={icon} className="size-5" />
+                          <span className="sr-only">{link.label}</span>
+                        </ContentLink>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+                {Object.values(contactLinks).map((link) => (
+                  <li key={link.label}>
+                    <ContentLink link={link} newTabLabel={t('newTab')} className={linkClass} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <div className="flex flex-col gap-2 pt-7 sm:flex-row sm:justify-between sm:gap-3">
@@ -87,3 +114,5 @@ export async function Footer() {
     </footer>
   );
 }
+
+

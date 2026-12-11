@@ -133,8 +133,6 @@ export interface SiteSettings {
     support: {
       heading: string;
       links: {
-        supportPage1: LinkItem;
-        supportPage2: LinkItem;
         privacy: LinkItem;
         cookies: LinkItem;
       };
