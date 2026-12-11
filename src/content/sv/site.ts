@@ -30,8 +30,6 @@ export const site: SiteSettings = {
     support: {
       heading: 'Support',
       links: {
-        supportPage1: { label: 'Supportsida 01', href: '/support/support-01' },
-        supportPage2: { label: 'Supportsida 02', href: '/support/support-02' },
         privacy: { label: 'Integritetspolicy', href: '/privacy-policy' },
         cookies: { label: 'Cookiepolicy', href: '/cookie-policy' },
       },
@@ -41,7 +39,7 @@ export const site: SiteSettings = {
       links: {
         linkedin: {
           label: 'LinkedIn',
-          href: 'https://www.linkedin.com/in/jasperorieny',
+          href: 'https://www.linkedin.com/in/techsalem-ab-779078455',
           openInNewTab: true,
         },
         facebook: {
